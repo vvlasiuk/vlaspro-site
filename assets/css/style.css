@@ -686,9 +686,14 @@ details.more[open] > summary { margin-bottom: .4rem; }
      тут трохи щільніший, щоб контраст лишився не нижчим за 4.5:1. */
   background: linear-gradient(90deg, var(--deep-1) 0%, var(--deep-0) 100%);
   color: rgba(255, 255, 255, .84);
-  padding: clamp(2.2rem, 6vw, 3.4rem) 0 1.6rem;
+  padding: 0 0 1.6rem;
   font-size: .95rem;
 }
+
+/* Підвал відкривається світлою смужкою з гаслом, тому верхній відступ
+   перенесено з самого підвала на його сітку. */
+.site-foot > .wrap { padding-top: clamp(2.2rem, 6vw, 3.4rem); }
+
 .site-foot__grid { display: grid; gap: 1.8rem; }
 @media (min-width: 760px) { .site-foot__grid { grid-template-columns: 1.4fr 1fr 1.2fr; } }
 
@@ -704,6 +709,39 @@ details.more[open] > summary { margin-bottom: .4rem; }
   border-top: 1px solid rgba(255, 255, 255, .16);
   display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; justify-content: space-between;
   font-size: .87rem; color: rgba(255, 255, 255, .82);
+}
+
+/* --- рядок «Слава Україні! Героям слава!» -------------------------------- */
+
+/* Світла смужка на самому початку підвала: контент сторінки вже закінчився,
+   але темне тло ще не почалося. Фон сторінки, а не градієнт підвала, бо на
+   бірюзовому синьо-жовтий акцент виглядав чужим. Відступи дають рядку
+   власне повітря: кегль тут заголовковий, у тісній смузі він би душився. */
+.foot-slava {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(1.6rem, 4vw, 2.4rem);
+  text-align: center;
+}
+/* Кегль і накреслення — ті самі, що в заголовку плашки CTA над смужкою:
+   меншим гасло губилося між плашкою і підвалом. */
+.foot-slava p {
+  margin: 0;
+  font-family: var(--slab);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+  line-height: 1.25;
+  color: var(--ink);
+}
+/* Акцент під текстом — два кольори впритул, не градієнт: у плавному переході
+   синій із жовтим дають брудно-зелений посередині. */
+.foot-slava p::after {
+  content: "";
+  display: block;
+  width: 56px; height: 3px;
+  margin: .8rem auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #0057b7 0 50%, #ffd700 50% 100%);
 }
 
 /* --- сторінка «AI-агенти та Telegram-боти» ------------------------------- */
