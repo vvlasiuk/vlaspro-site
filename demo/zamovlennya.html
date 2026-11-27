@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прототип: Замовлення на відвантаження — VLASPRO</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Демонстраційний прототип веб-форми введення замовлення на відвантаження — аналог документа ПСТ_ЗаказПокупателя в BAS Бухгалтерія КОРП.">
+<meta name="theme-color" content="#0b5f6b">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="assets/demo.css">
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar__in">
+    <a class="appbar__brand" href="../index.html">VLASPRO</a>
+    <nav class="appbar__crumbs" aria-label="Навігація">
+      <a href="index.html">Прототипи</a>
+      <span aria-hidden="true">›</span>
+      <span>Замовлення на відвантаження</span>
+    </nav>
+    <span class="appbar__tag">демо-дані</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="notice">
+    <b>Це прототип, а не робоча система.</b> Усі контрагенти, номенклатура, ціни й документи
+    вигадані. Записані зміни живуть у пам’яті браузера й зникають після перезавантаження сторінки.
+    Склад реквізитів і логіка повторюють документ <code>ПСТ_ЗаказПокупателя</code>
+    («Замовлення на відвантаження») конфігурації BAS Бухгалтерія КОРП.
+  </p>
+
+  <div id="app"></div>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="assets/demo-data.js"></script>
+<script src="assets/order.js"></script>
+</body>
+</html>
