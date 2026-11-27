@@ -3,68 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Демо-прототипи — VLASPRO</title>
+<title>Демо-прототипи: html-клієнт 1С 8.х — VLASPRO</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Демонстраційні прототипи веб-форм введення документів і довідників — веб-аналоги форм 1С/BAS.">
+<meta name="description" content="Демонстраційні прототипи html-клієнта для конфігурацій 1С/BAS 8.х: документи, довідники та звіти у браузері.">
 <meta name="theme-color" content="#0b5f6b">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.png" sizes="32x32">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/demo.css">
 </head>
 <body>
 
 <header class="appbar">
   <div class="appbar__in">
-    <a class="appbar__brand" href="../index.html">VLASPRO</a>
+    <a class="appbar__brand" href="/index.html">VLASPRO</a>
     <nav class="appbar__crumbs" aria-label="Навігація">
-      <span>Прототипи</span>
+      <span>html-клієнт 1С 8.х</span>
     </nav>
     <span class="appbar__tag">демо-дані</span>
   </div>
 </header>
 
-<main class="wrap wrap--narrow" style="padding-bottom:3rem">
+<main class="wrap" style="padding-bottom:3rem">
+
   <div class="pagehead">
     <div class="pagehead__text">
-      <h1>Демо-прототипи введення даних</h1>
+      <h1>Демо-прототипи: html-клієнт 1С 8.х</h1>
       <p class="pagehead__sub">
-        Веб-аналоги форм 1С/BAS: ті самі реквізити й та сама логіка, але в браузері —
-        з пошуком по довідниках, інлайн-редагуванням таблиць і роботою з телефона.
-        Кожен прототип наповнений вигаданими демо-даними.
+        Ті самі документи й довідники, що й у конфігурації, але у браузері: пошук по довідниках,
+        залишки й ціни під рукою, інлайн-редагування таблиць, робота з телефона.
+        Нижче — розділи клієнта. Доступні прототипи відкриваються, решта в роботі.
       </p>
     </div>
   </div>
 
-  <p class="notice">
-    <b>Нічого справжнього тут немає.</b> Контрагенти, номенклатура, ціни й документи
-    придумані для показу. Дані не зберігаються: усе, що ви введете, зникне після
-    перезавантаження сторінки.
+  <div class="menu">
+
+    <section class="menugroup">
+      <div class="menugroup__head">
+        <span class="card__icon card__icon--a" aria-hidden="true"><svg viewBox="0 0 24 24">
+          <path d="M3 8l9-4 9 4v8l-9 4-9-4V8z"/><path d="M3 8l9 4 9-4M12 12v8"/>
+        </svg></span>
+        <h2>Документи</h2>
+        <span class="menugroup__n">1 з 6</span>
+      </div>
+      <ul class="menulist">
+        <li><a class="menuitem" href="zamovlennya.html">
+          <span class="menuitem__name">Замовлення на відвантаження</span>
+          <span class="menuitem__meta">ПСТ_ЗаказПокупателя</span>
+        </a></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Видаткова накладна</span>
+          <span class="menuitem__meta">РеализацияТоваровУслуг</span>
+        </span></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Прибутковий складський ордер</span>
+          <span class="menuitem__meta">ПСТ_ПриходныйСкладскойОрдер</span>
+        </span></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Видатковий складський ордер</span>
+          <span class="menuitem__meta">ПСТ_РасходныйСкладскойОрдер</span>
+        </span></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Маршрутний лист</span>
+          <span class="menuitem__meta">ПСТ_МаршрутныйЛист</span>
+        </span></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Встановлення цін номенклатури</span>
+          <span class="menuitem__meta">ПСТ_УстановкаЦенНоменклатуры</span>
+        </span></li>
+      </ul>
+    </section>
+
+    <section class="menugroup">
+      <div class="menugroup__head">
+        <span class="card__icon card__icon--b" aria-hidden="true"><svg viewBox="0 0 24 24">
+          <path d="M4 5.5A1.5 1.5 0 015.5 4H19v15H5.5A1.5 1.5 0 014 17.5v-12z"/>
+          <path d="M4 17.5A1.5 1.5 0 015.5 16H19v4H5.5A1.5 1.5 0 014 18.5M8 8h7"/>
+        </svg></span>
+        <h2>Довідники</h2>
+        <span class="menugroup__n">0 з 7</span>
+      </div>
+      <ul class="menulist">
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Номенклатура</span>
+          <span class="menuitem__meta">Номенклатура</span>
+        </span></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Контрагенти й договори</span>
+          <span class="menuitem__meta">Контрагенты</span>
+        </span></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Склади</span>
+          <span class="menuitem__meta">Склады</span>
+        </span></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Адреси доставки</span>
+          <span class="menuitem__meta">ПСТ_АдресаДоставки</span>
+        </span></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Напрямки доставки</span>
+          <span class="menuitem__meta">ПСТ_НапрямкиДоставки</span>
+        </span></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Перевізники й транспорт</span>
+          <span class="menuitem__meta">ПСТ_Перевозчики</span>
+        </span></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Партії порізки та переробки</span>
+          <span class="menuitem__meta">ПСТ_ПартииПорезка</span>
+        </span></li>
+      </ul>
+    </section>
+
+    <section class="menugroup">
+      <div class="menugroup__head">
+        <span class="card__icon card__icon--c" aria-hidden="true"><svg viewBox="0 0 24 24">
+          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+        </svg></span>
+        <h2>Звіти</h2>
+        <span class="menugroup__n">0 з 3</span>
+      </div>
+      <ul class="menulist">
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Залишки на складах</span>
+          <span class="menuitem__meta">ТоварыНаСкладах</span>
+        </span></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Замовлення до відвантаження</span>
+          <span class="menuitem__meta">ПСТ_ЗаказПокупателя</span>
+        </span></li>
+        <li><span class="menuitem menuitem--soon">
+          <span class="menuitem__name">Взаєморозрахунки з контрагентами</span>
+          <span class="menuitem__meta">РасчетыСКонтрагентами</span>
+        </span></li>
+      </ul>
+    </section>
+
+  </div>
+
+  <p class="notice notice--foot">
+    <b>Нічого справжнього тут немає.</b> Контрагенти, номенклатура, ціни, залишки й документи
+    придумані для показу. Дані не зберігаються: усе, що ви введете, зникне після перезавантаження
+    сторінки. Структура форм повторює конфігурацію BAS Бухгалтерія КОРП.
   </p>
 
-  <h2 style="margin-bottom:.75rem">Документи</h2>
-  <ul class="tiles">
-    <li>
-      <a class="tile" href="zamovlennya.html">
-        <span class="tile__kind">Документ</span>
-        <h2>Замовлення на відвантаження</h2>
-        <p>Журнал і форма документа: отримувач із довідника, договір, склад, тип цін,
-           таблиця товарів з автоматичним розрахунком ПДВ, зворотна тара, статуси.</p>
-        <p class="tile__meta">ПСТ_ЗаказПокупателя · 26 реквізитів · 2 табл. частини</p>
-      </a>
-    </li>
-    <li>
-      <span class="tile tile--soon">
-        <span class="tile__kind">Документ</span>
-        <h2>Далі в черзі</h2>
-        <p>Наступний документ додамо за тією ж схемою: розбір реквізитів у вивантаженні
-           конфігурації → форма з демо-даними.</p>
-        <p class="tile__meta">—</p>
-      </span>
-    </li>
-  </ul>
-
-  <p class="sitelink"><a href="../index.html">← На сайт vlaspro.com.ua</a></p>
+  <p class="sitelink"><a href="/index.html">← На сайт vlaspro.com.ua</a></p>
 </main>
 
 </body>

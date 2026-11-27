@@ -244,6 +244,43 @@ window.DEMO = (function () {
     }
   ];
 
+  /* --- Залишки на складах ----------------------------------------------
+     [кількість, у резерві під інші замовлення]. Доступно = кількість − резерв.
+     У реальній базі це регістр накопичення «Товари на складах» і резерви
+     за замовленнями; тут — статична таблиця для показу.                   */
+  const stock = {
+    'n-01': { 'wh-1': [1840, 620] },
+    'n-02': { 'wh-1': [960, 320], 'wh-3': [120, 0] },
+    'n-03': { 'wh-1': [1420, 480] },
+    'n-04': { 'wh-1': [860, 260] },
+    'n-05': { 'wh-1': [540, 300] },
+    'n-06': { 'wh-1': [380, 260], 'wh-3': [150, 0] },
+    'n-07': { 'wh-1': [220, 120] },
+    'n-08': { 'wh-1': [310, 160] },
+    'n-09': { 'wh-1': [190, 180] },
+    'n-10': { 'wh-1': [640, 180] },
+    'n-11': { 'wh-1': [420, 120] },
+    'n-12': { 'wh-1': [680, 340] },
+    'n-13': { 'wh-1': [150, 90] },
+    'n-14': { 'wh-1': [240, 150] },
+    'n-15': { 'wh-1': [310, 140] },
+    'n-16': { 'wh-1': [520, 160] },
+    'n-17': { 'wh-1': [900, 400] },
+    'n-18': { 'wh-2': [2400, 900], 'wh-3': [310, 0] },
+    't-01': { 'wh-1': [1250, 0], 'wh-2': [430, 0] },
+    't-02': { 'wh-1': [880, 0] },
+    't-03': { 'wh-1': [160, 0] },
+    't-04': { 'wh-1': [45, 0] }
+  };
+
+  /** Залишок номенклатури на складі: {qty, reserved, free}. */
+  function rest(nomId, warehouseId) {
+    const row = (stock[nomId] || {})[warehouseId];
+    const q = row ? row[0] : 0;
+    const r = row ? row[1] : 0;
+    return { qty: q, reserved: r, free: Math.max(q - r, 0) };
+  }
+
   /* --- Пошук за id ------------------------------------------------------ */
   function byId(list, id) {
     for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
@@ -253,7 +290,7 @@ window.DEMO = (function () {
   return {
     organizations, warehouses, priceTypes, currencies, departments,
     users, managers, directions, partners, nomenclature, statuses,
-    vatRates, orders, byId,
+    vatRates, orders, stock, rest, byId,
     nextNumber: 143
   };
 })();

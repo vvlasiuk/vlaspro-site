@@ -483,3 +483,679 @@ code {
   /* таблиці прокручуються вбік, а не ламають рядки */
   .tablewrap table.grid { min-width: 40rem; }
 }
+
+/* ==========================================================================
+   Шапка документа, підбір товарів, залишки
+   ========================================================================== */
+
+.docbar {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 1rem 1.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.docbar__main { flex: 1 1 22rem; min-width: 0; }
+.docbar__kind {
+  font-size: .6875rem; text-transform: uppercase; letter-spacing: .09em;
+  color: var(--accent); font-weight: 700;
+}
+.docbar h1 { margin-top: .15rem; }
+.docbar__date { font-family: var(--sans); font-size: .9375rem; color: var(--ink-3); }
+.docbar__meta {
+  margin-top: .45rem; font-size: .8125rem; color: var(--ink-4);
+  display: flex; gap: .5rem; flex-wrap: wrap; align-items: center;
+}
+.docbar__meta span::after { content: '·'; margin-left: .5rem; color: var(--line); }
+.docbar__meta span:last-child::after { content: none; }
+.docbar__side { display: flex; flex-direction: column; align-items: flex-end; gap: .6rem; }
+.docbar__act { display: flex; gap: .5rem; }
+
+/* сегментований перемикач статусу */
+.seg {
+  display: inline-flex; background: #f1f5f9; border: 1px solid var(--line);
+  border-radius: 999px; padding: .18rem; gap: .12rem;
+}
+.seg button {
+  border: 0; background: transparent; cursor: pointer; white-space: nowrap;
+  font: 600 .8125rem/1 var(--sans); color: var(--ink-3);
+  padding: .44rem .8rem; border-radius: 999px;
+  transition: background var(--ease), color var(--ease);
+}
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(27, 39, 64, .14); }
+.seg button[aria-pressed="true"][data-status="ready"]   { color: var(--warn); }
+.seg button[aria-pressed="true"][data-status="shipped"] { color: var(--ok); }
+
+/* іконка в заголовку картки */
+.card__icon {
+  width: 1.7rem; height: 1.7rem; flex: none; border-radius: 8px;
+  background: var(--accent-bg); color: var(--accent-2);
+  display: grid; place-items: center;
+}
+.card__icon svg {
+  width: 1rem; height: 1rem; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* зебра й щільніші рядки */
+table.grid tbody tr:nth-child(even) { background: #fafcfd; }
+table.grid td { padding: .55rem .7rem; }
+
+/* залишок */
+.bal { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.bal--ok   { color: var(--ok); }
+.bal--low  { color: var(--warn); }
+.bal--none { color: var(--danger); }
+.bal small { display: block; font-weight: 400; color: var(--ink-4); font-size: .75rem; }
+.cellinput.is-over { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+
+/* панель над таблицею товарів */
+.toolbar { display: flex; gap: .6rem; align-items: flex-start; flex-wrap: wrap; }
+.toolbar .picker { flex: 1 1 18rem; min-width: 13rem; }
+
+/* --- модальне вікно підбору --------------------------------------------- */
+
+body.is-locked { overflow: hidden; }
+
+.modal {
+  position: fixed; inset: 0; z-index: 80;
+  display: grid; place-items: center; padding: 1rem;
+  background: rgba(27, 39, 64, .45);
+  animation: modal-fade .14s ease both;
+}
+.modal[hidden] { display: none; }
+@keyframes modal-fade { from { opacity: 0; } }
+
+.modal__box {
+  background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-lg);
+  width: min(74rem, 100%); max-height: min(90vh, 58rem);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.modal__head {
+  padding: .9rem 1.1rem; border-bottom: 1px solid var(--line-2);
+  display: flex; gap: .9rem; align-items: center; flex-wrap: wrap;
+}
+.modal__head h2 { flex: 0 0 auto; }
+.modal__tools {
+  padding: .75rem 1.1rem; border-bottom: 1px solid var(--line-2);
+  display: flex; gap: .75rem; align-items: center; flex-wrap: wrap;
+  background: #f8fafc;
+}
+.modal__tools .field__label { margin: 0; }
+.modal__body { overflow: auto; flex: 1 1 auto; }
+.modal__foot {
+  padding: .8rem 1.1rem; border-top: 1px solid var(--line-2);
+  display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; background: #f8fafc;
+}
+.modal__sum { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.modal__act { margin-left: auto; display: flex; gap: .5rem; }
+
+.qtycell {
+  width: 6.5rem; text-align: right; font-variant-numeric: tabular-nums;
+  padding: .35rem .5rem; border: 1px solid var(--line); border-radius: 6px; font: inherit;
+}
+.qtycell:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(11, 124, 138, .14); outline: none; }
+
+.inbasket { background: #eefaf4 !important; }
+.indoc { font-size: .75rem; color: var(--ok); font-weight: 600; white-space: nowrap; }
+
+.switch { display: inline-flex; align-items: center; gap: .45rem; font-size: .8125rem; color: var(--ink-2); cursor: pointer; }
+.switch input { width: 1rem; height: 1rem; accent-color: var(--accent); }
+
+@media (max-width: 46rem) {
+  .docbar__side { align-items: stretch; width: 100%; }
+  .seg { overflow-x: auto; }
+  .modal { padding: 0; }
+  .modal__box { max-height: 100vh; height: 100vh; border-radius: 0; width: 100%; }
+  .modal__act { width: 100%; }
+  .modal__act .btn { flex: 1 1 auto; justify-content: center; }
+}
+
+/* ==========================================================================
+   Повна ширина сторінки, фільтри журналу, картковий вигляд таблиць на телефоні
+   ========================================================================== */
+
+:root { --wrap: 100%; --gutter: clamp(.9rem, 2.2vw, 2rem); }
+
+.wrap { padding: 1.4rem var(--gutter) 6.5rem; }
+.wrap--narrow { max-width: 68rem; margin: 0 auto; }
+.appbar__in, .totals__in { padding-left: var(--gutter); padding-right: var(--gutter); }
+.modal__box { width: min(100%, 108rem); }
+
+@media (min-width: 96rem) { .cols--2 { grid-template-columns: 2fr 1fr; } }
+
+/* --- смуга фільтрів ----------------------------------------------------- */
+
+.filterbar {
+  display: flex; gap: .7rem .9rem; align-items: flex-end; flex-wrap: wrap;
+  padding: .8rem 1.1rem; border-bottom: 1px solid var(--line-2); background: #f8fafc;
+}
+.filterbar .field { min-width: 8.5rem; flex: 0 1 auto; }
+.filterbar .field--grow { flex: 1 1 16rem; }
+.filterbar .field > label { margin-bottom: .22rem; }
+.filterbar input, .filterbar select { padding: .42rem .6rem; font-size: .875rem; }
+.filterbar .btn { margin-bottom: .05rem; }
+
+.presets { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .15rem; gap: .1rem; }
+.presets button {
+  border: 0; background: transparent; cursor: pointer; white-space: nowrap;
+  font: 600 .78125rem/1 var(--sans); color: var(--ink-3);
+  padding: .4rem .65rem; border-radius: 999px; transition: background var(--ease), color var(--ease);
+}
+.presets button:hover { color: var(--ink); }
+.presets button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+.listsum {
+  display: flex; gap: 1.25rem; flex-wrap: wrap;
+  padding: .6rem 1.1rem; border-bottom: 1px solid var(--line-2);
+  font-size: .8125rem; color: var(--ink-3);
+}
+.listsum b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { color: var(--accent); }
+th.sortable .arr { opacity: .35; margin-left: .25rem; }
+th.sortable[aria-sort] .arr { opacity: 1; color: var(--accent); }
+
+.rowdel__t { display: none; }
+.hide-sm { }
+
+/* --- телефон: таблиці стають картками ----------------------------------- */
+
+@media (max-width: 46rem) {
+  .tablewrap table.grid.grid--cards { min-width: 0; }
+
+  .grid--cards thead { display: none; }
+  .grid--cards, .grid--cards tbody, .grid--cards tr, .grid--cards td { display: block; }
+  .grid--cards tbody tr {
+    background: #fff !important;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin: .6rem .75rem;
+    padding: .7rem .85rem;
+    box-shadow: 0 1px 2px rgba(27, 39, 64, .05);
+  }
+  .grid--cards td {
+    border: 0; padding: .24rem 0; text-align: right;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .grid--cards td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font: 600 .6875rem/1.3 var(--sans);
+    letter-spacing: .04em; text-transform: uppercase; color: var(--ink-4);
+    text-align: left;
+  }
+  .grid--cards td.cardtitle {
+    display: block; text-align: left;
+    border-bottom: 1px solid var(--line-2);
+    padding: 0 0 .5rem; margin-bottom: .4rem;
+  }
+  .grid--cards td.cardtitle::before { content: none; }
+  .grid--cards .rowno, .grid--cards .hide-sm { display: none; }
+  .grid--cards .bal small { display: inline; margin-left: .4rem; }
+  .grid--cards .cellinput, .grid--cards .qtycell {
+    width: 9rem; border-color: var(--line); background: #fff; text-align: right;
+  }
+  .grid--cards td.cardact { display: block; margin-top: .55rem; }
+  .grid--cards td.cardact::before { content: none; }
+  .grid--cards .rowdel {
+    width: 100%; border: 1px solid var(--line); border-radius: 8px;
+    padding: .45rem; font-size: .8125rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: .4rem;
+  }
+  .grid--cards .rowdel__t { display: inline; }
+
+  /* рядок із порожнім станом не має виглядати карткою */
+  .grid--cards tbody tr.emptyrow { border: 0; box-shadow: none; padding: 0; margin: 0; background: transparent !important; }
+  .grid--cards tbody tr.emptyrow td { display: block; text-align: center; }
+  .grid--cards tbody tr.emptyrow td::before { content: none; }
+
+  .docbar { padding: .85rem 1rem; }
+  .docbar h1 { font-size: 1.1875rem; }
+  .docbar__date { display: block; font-size: .8125rem; }
+  .card__head { padding: .75rem .9rem; }
+  .card__body { padding: .9rem; }
+  .fold__body { padding: .9rem; }
+  details.fold > summary { padding: .75rem .9rem; font-size: 1rem; }
+  .toolbar .btn { flex: 1 1 100%; justify-content: center; }
+  .toolbar .picker { flex: 1 1 100%; }
+  .filterbar { padding: .75rem .9rem; }
+  .filterbar .field { flex: 1 1 45%; min-width: 7.5rem; }
+  .filterbar .field--grow { flex: 1 1 100%; }
+  .presets { width: 100%; overflow-x: auto; }
+  .presets button { flex: 1 0 auto; }
+  .listsum { padding: .55rem .9rem; gap: .9rem; }
+  .modal__tools { padding: .7rem .9rem; }
+  .modal__head { padding: .75rem .9rem; }
+  .modal__head h2 { font-size: 1rem; }
+  .modal__foot { padding: .7rem .9rem; }
+  .filters { width: 100%; overflow-x: auto; padding-bottom: .15rem; }
+  .filter { flex: 0 0 auto; }
+}
+
+/* Фрагменти, що потрібні тільки в картковому (мобільному) вигляді таблиць */
+.only-sm { display: none; }
+@media (max-width: 46rem) {
+  .grid--cards .only-sm { display: inline; }
+  .grid--cards .only-sm--block { display: block; }
+}
+
+/* ==========================================================================
+   Один компактний рядок фільтрів + більше кольору
+   ========================================================================== */
+
+:root {
+  --amber:     #b4681a;  --amber-bg:  #fdf2e3;  --amber-line: #f0dcbf;
+  --green:     #1d7a4d;  --green-bg:  #e7f5ed;  --green-line: #c6e6d4;
+  --violet:    #6b4fa0;  --violet-bg: #f1ecfa;  --violet-line:#ddd2f1;
+  --blue:      #2563a8;  --blue-bg:   #e8f1fb;  --blue-line:  #cfe0f4;
+  --rose:      #a3342c;  --rose-bg:   #fbeceb;
+}
+
+/* --- фільтри одним рядком ----------------------------------------------- */
+
+.filterbar {
+  display: flex; align-items: center; gap: .4rem; flex-wrap: wrap;
+  padding: .55rem .8rem; background: #f8fafc;
+  border-bottom: 1px solid var(--line-2);
+}
+.filterbar input, .filterbar select {
+  height: 2.05rem; padding: 0 .55rem; font-size: .8125rem; line-height: 1;
+}
+.filterbar select { padding-right: 1.7rem; background-position: right .45rem center; }
+.filterbar .fb-search { flex: 1 1 10rem; min-width: 7.5rem; }
+.filterbar input[type="date"] { flex: 0 0 8.4rem; }
+.filterbar select { flex: 0 1 9.5rem; min-width: 6.5rem; }
+.filterbar .btn { height: 2.05rem; padding: 0 .7rem; }
+.fb-sep { width: 1px; align-self: stretch; background: var(--line); margin: 0 .2rem; }
+
+.filters { display: flex; gap: .25rem; flex-wrap: nowrap; }
+.filter { padding: .4rem .6rem; font-size: .78125rem; }
+.presets { padding: .13rem; }
+.presets button { padding: .33rem .52rem; font-size: .75rem; }
+
+/* кольорові стани фільтрів-чипів */
+.filter[aria-pressed="true"][data-filter="draft"]   { background: var(--ink-3);  border-color: var(--ink-3); }
+.filter[aria-pressed="true"][data-filter="ready"]   { background: var(--amber);  border-color: var(--amber); }
+.filter[aria-pressed="true"][data-filter="shipped"] { background: var(--green);  border-color: var(--green); }
+
+/* --- кольорові акценти --------------------------------------------------- */
+
+.card__icon--a { background: var(--accent-bg); color: var(--accent-2); }
+.card__icon--b { background: var(--violet-bg); color: var(--violet); }
+.card__icon--c { background: var(--amber-bg);  color: var(--amber); }
+.card__icon--d { background: var(--blue-bg);   color: var(--blue); }
+
+/* смужка стану зліва: у таблиці — на першій комірці, на картці — на рамці */
+table.grid tbody tr[data-st] td:first-child { border-left: 3px solid transparent; }
+table.grid tbody tr[data-st="draft"]   td:first-child { border-left-color: var(--ink-4); }
+table.grid tbody tr[data-st="ready"]   td:first-child { border-left-color: var(--amber); }
+table.grid tbody tr[data-st="shipped"] td:first-child { border-left-color: var(--green); }
+
+.docbar { border-left: 4px solid var(--line); }
+.docbar[data-st="draft"]   { border-left-color: var(--ink-4); }
+.docbar[data-st="ready"]   { border-left-color: var(--amber); }
+.docbar[data-st="shipped"] { border-left-color: var(--green); }
+
+.listsum { background: linear-gradient(90deg, var(--accent-bg), transparent 65%); }
+.listsum b { color: var(--accent-2); }
+
+.totals__item--sum dd { color: var(--accent-2); }
+.totals__item--vat dd { color: var(--amber); }
+.totals__item--w dd { color: var(--violet); }
+.totals__item--over dd { color: var(--rose); }
+
+.grid td.pricecell { color: var(--blue); }
+.grid td.sumcell { color: var(--ink); }
+
+.card__head { border-bottom-color: var(--line-2); }
+
+@media (max-width: 60rem) {
+  .filterbar .fb-search { flex: 1 1 100%; order: -1; }
+}
+@media (max-width: 46rem) {
+  .filterbar { gap: .35rem; padding: .55rem .7rem; }
+  .filterbar input[type="date"] { flex: 1 1 45%; }
+  .filterbar select { flex: 1 1 45%; }
+  .filterbar .btn { flex: 1 1 100%; justify-content: center; }
+  .fb-sep { display: none; }
+  .grid--cards tbody tr[data-st] { border-left-width: 4px; }
+  .grid--cards tbody tr[data-st="draft"]   { border-left-color: var(--ink-4); }
+  .grid--cards tbody tr[data-st="ready"]   { border-left-color: var(--amber); }
+  .grid--cards tbody tr[data-st="shipped"] { border-left-color: var(--green); }
+  .grid--cards tbody tr[data-st] td:first-child { border-left: 0; }
+}
+
+/* Застереження про прототип стоїть у підвалі сторінки — тихо, але на видноті */
+.notice--foot {
+  margin: 1.5rem 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: .9rem 0 0;
+  font-size: .8125rem;
+  color: var(--ink-4);
+}
+.notice--foot b { color: var(--ink-3); }
+
+.grid td.pricecell .cellinput { color: var(--blue); }
+
+/* Підганяємо, щоб увесь рядок фільтрів містився на типовому ноутбуці */
+.filterbar { gap: .32rem; }
+.filterbar input[type="date"] { flex: 0 0 7.6rem; }
+.filterbar select { flex: 0 1 8.6rem; min-width: 5.6rem; }
+.filterbar .fb-search { flex: 1 1 6rem; min-width: 5.5rem; }
+.filter { padding: .4rem .5rem; }
+.filter__n { margin-left: .1rem; }
+
+.filterbar input[type="date"] { flex: 0 0 auto; width: 7.4rem; min-width: 0; }
+.filterbar select { flex: 0 1 8.2rem; }
+
+@media (max-width: 46rem) {
+  /* у картці значення може переноситись — nowrap тут тільки заважає */
+  .grid--cards td.nowrap { white-space: normal; }
+  .grid--cards td { flex-wrap: wrap; row-gap: .1rem; }
+  .grid--cards td > * { min-width: 0; }
+}
+
+@media (max-width: 46rem) {
+  /* три статуси мають уміститись у ширину екрана без прокручування */
+  .seg { width: 100%; }
+  .seg button { flex: 1 1 0; padding: .42rem .3rem; font-size: .75rem; text-align: center; }
+}
+
+/* ==========================================================================
+   Меню розділів html-клієнта (головна demo/)
+   ========================================================================== */
+
+.menu {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  margin-bottom: .5rem;
+}
+@media (min-width: 52rem) { .menu { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 82rem) { .menu { grid-template-columns: repeat(3, 1fr); } }
+
+.menugroup {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.menugroup__head {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .85rem 1rem;
+  border-bottom: 1px solid var(--line-2);
+  background: linear-gradient(90deg, #fbfdfe, #fff);
+}
+.menugroup__head h2 { flex: 1 1 auto; font-size: 1.0625rem; }
+.menugroup__n {
+  font-size: .6875rem; font-weight: 700; letter-spacing: .04em;
+  color: var(--ink-4); background: var(--bg-2);
+  border-radius: 999px; padding: .2rem .5rem; white-space: nowrap;
+}
+
+.menulist { list-style: none; margin: 0; padding: .4rem; display: grid; gap: .1rem; }
+
+.menuitem {
+  display: flex; align-items: baseline; gap: .6rem;
+  padding: .5rem .6rem; border-radius: 8px;
+  text-decoration: none; color: var(--ink);
+  transition: background var(--ease), color var(--ease), transform var(--ease);
+}
+.menuitem__name { flex: 1 1 auto; font-weight: 600; font-size: .9375rem; min-width: 0; }
+.menuitem__meta {
+  font-family: var(--num); font-size: .6875rem; color: var(--ink-4);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 11rem;
+}
+
+a.menuitem { position: relative; padding-right: 1.6rem; }
+a.menuitem::after {
+  content: '›';
+  position: absolute; right: .6rem; top: 50%; transform: translateY(-50%);
+  color: var(--accent); font-size: 1.1rem; line-height: 1;
+  transition: transform var(--ease);
+}
+a.menuitem:hover { background: var(--accent-bg); color: var(--accent-2); }
+a.menuitem:hover::after { transform: translateY(-50%) translateX(2px); }
+a.menuitem .menuitem__meta { color: var(--accent); }
+
+.menuitem--soon { color: var(--ink-4); cursor: default; }
+.menuitem--soon .menuitem__name { font-weight: 400; }
+.menuitem--soon::after {
+  content: 'в роботі';
+  font-size: .625rem; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--ink-4); background: var(--bg-2);
+  border-radius: 999px; padding: .15rem .45rem; white-space: nowrap;
+}
+
+@media (max-width: 46rem) {
+  .menugroup__head { padding: .7rem .8rem; }
+  .menulist { padding: .3rem; }
+  .menuitem { flex-wrap: wrap; row-gap: .1rem; }
+  .menuitem__meta { max-width: 100%; }
+}
+
+/* Пункт меню у два рядки: назва, під нею — ім’я об’єкта конфігурації.
+   Стрілка або позначка «в роботі» стоять праворуч і не тиснуть на текст. */
+.menuitem {
+  position: relative;
+  flex-wrap: wrap;
+  row-gap: .05rem;
+  align-items: baseline;
+  padding-right: 1.7rem;
+}
+.menuitem__name { flex: 1 1 100%; }
+.menuitem__meta { flex: 0 1 auto; max-width: 100%; }
+.menuitem--soon { padding-right: 5.2rem; }
+.menuitem--soon::after {
+  position: absolute; right: .6rem; top: 50%; transform: translateY(-50%);
+}
+
+/* Головна demo/ іде на всю ширину, але текст вступу лишається читабельним */
+.pagehead__text { max-width: 60rem; }
+.notice--foot { max-width: 68rem; }
+
+/* картки розділів тягнуться по вмісту, а не по найвищій сусідці */
+.menu { align-items: start; }
+
+/* ==========================================================================
+   Щільна шапка документа: усе в один компактний блок,
+   щоб таблиця товарів була видна без прокручування
+   ========================================================================== */
+
+.docbar {
+  display: flex; align-items: center; gap: .5rem .9rem; flex-wrap: wrap;
+  padding: .5rem .8rem; margin-bottom: .75rem;
+}
+.docbar__back { flex: none; }
+.docbar__main { flex: 1 1 14rem; min-width: 0; }
+.docbar h1 { font-size: 1.125rem; line-height: 1.3; }
+.docbar__date { font-family: var(--sans); font-size: .8125rem; color: var(--ink-4); font-weight: 400; }
+
+.card--head { margin-bottom: .75rem; }
+.card--head .card__body { padding: .8rem .9rem; }
+
+.fields--dense {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+  gap: .55rem .7rem;
+}
+.fields--dense .field > label,
+.fields--dense .field > .field__label {
+  font-size: .6875rem; margin-bottom: .15rem;
+}
+.fields--dense input,
+.fields--dense select {
+  height: 2.1rem; padding: 0 .55rem; font-size: .875rem; line-height: 1;
+}
+.fields--dense select { padding-right: 1.8rem; }
+.fields--dense textarea { font-size: .875rem; }
+
+/* перемикачі-чіпи замість трьох рядків із поясненнями */
+.toggles {
+  display: flex; align-items: center; gap: .4rem; flex-wrap: wrap;
+  margin-top: .7rem; padding-top: .7rem; border-top: 1px solid var(--line-2);
+}
+.tgl {
+  display: inline-flex; align-items: center; gap: .4rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: .3rem .7rem; font-size: .8125rem; cursor: pointer; background: #fff;
+  transition: background var(--ease), border-color var(--ease), color var(--ease);
+  white-space: nowrap;
+}
+.tgl input { width: .95rem; height: .95rem; accent-color: var(--accent); margin: 0; }
+.tgl:hover { border-color: var(--accent-line); }
+.tgl.is-on { background: var(--accent-bg); border-color: var(--accent-line); color: var(--accent-2); font-weight: 600; }
+.toggles__rest { margin-left: auto; font-size: .75rem; color: var(--ink-4); }
+
+@media (max-width: 46rem) {
+  .docbar { padding: .55rem .7rem; }
+  .docbar h1 { font-size: 1.0625rem; }
+  .docbar__main { flex: 1 1 100%; order: -1; }
+  .docbar__back { order: 1; }
+  .seg { order: 0; }
+  .toggles__rest { margin-left: 0; flex: 1 1 100%; }
+  .tgl { flex: 1 1 auto; justify-content: center; }
+}
+
+@media (max-width: 46rem) {
+  /* порядок у шапці: назва, статус, далі «Журнал» і «Друк» */
+  .docbar__main { order: -2; }
+  .seg { order: -1; }
+  .docbar__back { order: 0; }
+  .docbar > .btn:not(.docbar__back) { order: 1; }
+}
+
+@media (max-width: 46rem) {
+  /* на телефоні коротким полям вистачає половини рядка */
+  .fields--dense { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; }
+  .fields--dense .field:first-child,
+  .fields--dense .picker { grid-column: 1 / -1; }
+}
+
+/* ==========================================================================
+   Групи полів у шапці, нижчі поля, закладки табличних частин
+   ========================================================================== */
+
+/* поля стали нижчими — шапка перестала займати пів екрана */
+.fields--dense input,
+.fields--dense select {
+  height: 1.9rem; padding: 0 .5rem; font-size: .8125rem;
+}
+.fields--dense select { padding-right: 1.6rem; background-size: 10px; }
+.fields--dense .field > label,
+.fields--dense .field > .field__label {
+  font-size: .65rem; letter-spacing: .03em; margin-bottom: .12rem;
+}
+.fields--dense { gap: .5rem .6rem; }
+.fields--dense textarea { font-size: .8125rem; min-height: 3.5rem; }
+
+/* шапка: три смислові групи поруч, з тонкими розділювачами */
+.hgrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .8rem;
+}
+@media (min-width: 62rem) {
+  .hgrid { grid-template-columns: 1.5fr 1.4fr .9fr; gap: 0 1.1rem; }
+  .hgroup + .hgroup { border-left: 1px solid var(--line-2); padding-left: 1.1rem; }
+}
+.hgroup { min-width: 0; }
+.hgroup__cap {
+  display: block;
+  font: 700 .625rem/1 var(--sans);
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: .45rem;
+}
+.hgroup .fields--dense { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
+.hgroup .field--wide { grid-column: 1 / -1; }
+
+.toggles { margin-top: .6rem; padding-top: .6rem; }
+.tgl { padding: .26rem .6rem; font-size: .78125rem; }
+
+/* --- закладки ------------------------------------------------------------ */
+
+.card--tabs { overflow: hidden; }
+
+.tabs {
+  display: flex; align-items: stretch; gap: .15rem;
+  padding: 0 .5rem; background: #f5f8fa;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.tab {
+  position: relative;
+  border: 0; background: transparent; cursor: pointer; white-space: nowrap;
+  font: 600 .875rem/1 var(--sans); color: var(--ink-3);
+  padding: .75rem .9rem; border-radius: 8px 8px 0 0;
+  display: inline-flex; align-items: center; gap: .4rem;
+  transition: color var(--ease), background var(--ease);
+}
+.tab:hover { color: var(--ink); background: rgba(255, 255, 255, .6); }
+.tab[aria-selected="true"] {
+  color: var(--accent-2); background: #fff;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.tab__n {
+  font-size: .6875rem; font-weight: 700;
+  background: var(--bg-2); color: var(--ink-3);
+  border-radius: 999px; padding: .1rem .4rem; min-width: 1.25rem; text-align: center;
+}
+.tab[aria-selected="true"] .tab__n { background: var(--accent-bg); color: var(--accent-2); }
+.tabs__hint { margin-left: auto; align-self: center; padding-left: 1rem; font-size: .75rem; color: var(--ink-4); white-space: nowrap; }
+
+@media (max-width: 46rem) {
+  .hgroup__cap { margin-bottom: .35rem; }
+  .hgrid { gap: .7rem; }
+  .hgroup + .hgroup { border-top: 1px solid var(--line-2); padding-top: .7rem; }
+  .tabs { padding: 0 .25rem; }
+  .tab { padding: .65rem .55rem; font-size: .8125rem; }
+  .tabs__hint { display: none; }
+}
+
+@media (max-width: 46rem) {
+  /* На всю ширину тягнуться лише поле отримувача й те, що позначене --wide.
+     Раніше тут був :first-child, через що «Склад» і «Тип цін» теж займали
+     цілий рядок і шапка на телефоні виростала вдвічі. */
+  .fields--dense .field:first-child { grid-column: auto; }
+  .fields--dense .picker,
+  .fields--dense .field--wide { grid-column: 1 / -1; }
+  .hgroup .fields--dense { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
+}
+
+@media (max-width: 46rem) {
+  /* специфічність: правило вище з :first-child переважало .picker,
+     тому поле отримувача лишалось вузьким — тут явно повертаємо повну ширину */
+  .fields--dense > .field.picker,
+  .fields--dense > .field.field--wide { grid-column: 1 / -1; }
+}
+
+/* чотири групи в шапці на широкому екрані */
+@media (min-width: 62rem) {
+  .hgrid { grid-template-columns: .95fr 1.45fr 1.35fr .8fr; }
+}
+
+/* Підбір: ціна й кількість редагуються в рядку, кнопка додає одразу */
+.modal .qtycell { width: 6rem; }
+.modal .pricein { color: var(--blue); }
+.modal td.cardact { white-space: nowrap; }
+.modal tbody tr.inbasket { background: #f3fbf7 !important; }
+.modal .indoc { font-size: .6875rem; }
+
+@media (max-width: 46rem) {
+  .modal .grid--cards td.cardact .btn { width: 100%; justify-content: center; }
+  .modal .qtycell { width: 9rem; }
+}
